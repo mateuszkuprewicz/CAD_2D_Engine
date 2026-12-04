@@ -4,7 +4,7 @@ BezierCurve::BezierCurve(const QPointF& p1, const QPointF& p2) {
     double dx = p2.x() - p1.x();
     double dy = p2.y() - p1.y();
 
-    //normal vector
+    // normal vector
     double nx = dy;
     double ny = -dx;
 

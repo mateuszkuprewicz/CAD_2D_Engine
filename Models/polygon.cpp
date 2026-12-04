@@ -42,7 +42,7 @@ void Polygon::translate(int dx, int dy) {
 bool Polygon::isClicked(QPoint clickPos) const {
     if (edges.empty()) return false;
 
-    //borders of a rectangle encompassing the polygon
+    // borders of a rectangle encompassing the polygon
     int minX = edges[0]->vertices.first->point.x();
     int maxX = minX;
     int minY = edges[0]->vertices.first->point.y();

@@ -171,7 +171,7 @@ bool Scene::TrySolveConstraints(Vertex* priorityVertex, Vertex* priorityVertex2)
         }
     }
 
-    //rollback
+    // rollback
     if (!success) {
         DelConstraint(lastAddedConstraint);
 

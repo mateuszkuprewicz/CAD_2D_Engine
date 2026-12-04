@@ -64,7 +64,7 @@ void ContinuityConstraint::getTangent(Edge* edge, Vertex* shared, double& tx, do
         sin_alpha = std::max(-1.0, std::min(1.0, sin_alpha));
         double cos_alpha = std::sqrt(1.0 - sin_alpha * sin_alpha);
 
-        // Apply major arc flag (this was completely missing in your code)
+        // Apply major arc flag
         if (edge->arc->isMajorArc) {
             cos_alpha = -cos_alpha;
         }
