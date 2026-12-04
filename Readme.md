@@ -1,10 +1,6 @@
 # 2D Geometry Engine Documentation (C++/Qt)
 
-
-https://github.com/user-attachments/assets/b74130e8-7949-4e51-ba0d-78f2d2b5a913
-
-
-
+https://github.com/user-attachments/assets/18eedaf2-8067-45c2-be38-4f2b0f1b5076
 
 ## 0. Introduction and Design Goals
 The application is an advanced 2D CAD-style vector graphics engine operating on an architecture of vertices (`Vertex`), edges (`Edge`), and polygons (`Polygon`). The main objective of the project is to provide a stable, real-time responsive interface with support for dynamic constraints (`Constraints`) – both geometric (length, parallelism) and mathematical curve continuity ($G0, G1, C1$).
