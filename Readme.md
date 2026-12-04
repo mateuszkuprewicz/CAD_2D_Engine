@@ -14,8 +14,6 @@ The application is an advanced 2D CAD-style vector graphics engine operating on 
 * **Hybrid Edge Model:** A segment connecting two vertices can be interpreted as a straight line, a cubic Bézier curve, or a circular arc. Regardless of curvature, geometric constraints (e.g., length, parallelism) operate on the virtual base straight line connecting the main vertices.
 * **Stability Over Perfection:** The constraint-solving algorithm enforces a fixed maximum iteration budget. If the user applies conflicting relations, the system rejects the transaction and restores the last stable scene state rather than freezing the interface or corrupting the topology.
 
-> **A quick note:** I built this over 3+ weeks as a self-imposed C++ refresher. I wrote the core logic, model, controller and relaxation solver algorithm almost entirely by hand—I wanted to use this project as an intense C++ course with a deadline and had so much fun while learning and programming with this language. Great experience.
-
 ---
 
 ## 1. Technologies Used and Running the Project
