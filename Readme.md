@@ -76,25 +76,25 @@ The application follows a structured Model–View–Controller (MVC) architectur
 ### 3.1. MVC Architecture Overview
 
 ```mermaid
-flowchart TB
+flowchart LR
     User(["User<br/>Mouse input & UI button clicks"])
 
     subgraph View["View Layer (View/)"]
-        direction TB
+        direction LR
         Window["Window (QWidget)<br/>Captures mouse events, triggers repaints,<br/>and toggles the active geometry renderer"]
         Drawer["Drawer<br/>Orchestrates rendering of polygons, vertices,<br/>hovered-edge highlights, and constraint labels"]
         Renderer["IGeometryRenderer<br/>QtGeometryRenderer / CustomGeometryRenderer<br/>Draws straight edges, cubic Bezier curves, and arcs"]
     end
 
     subgraph Controller["Controller Layer (Controller/)"]
-        direction TB
+        direction LR
         InputHandler["InputHandler<br/>State-machine context delegating mouse events<br/>to the active state and exposing hoveredEdge"]
         States["InputHandlerStates (AbstractInputHandlerState)<br/>Default: double-click split, menus, mode entry<br/>DraggingVertex / DraggingPolygon: live geometry moves<br/>SelectingParallelEdge / DeletingParallelEdge: edge picking"]
         Helpers["HitTest & MenuProvider<br/>HitTest: finds vertices, control points, and edges<br/>MenuProvider: builds vertex/edge context menus"]
     end
 
     subgraph Model["Model Layer (Models/)"]
-        direction TB
+        direction LR
         Scene["Scene<br/>Root model owning polygons and constraints;<br/>adds/deletes vertices & constraints and triggers solving"]
         Geometry["Geometry Hierarchy<br/>Polygon → Edge → Vertex<br/>Hybrid edges: Line, BezierCurve, or ArcCurve"]
         ConstraintMgr["ConstraintManager & ContinuityConstraintManager<br/>Maps constraints per vertex and preserves/cleans up<br/>continuity on topology or edge-type changes"]
