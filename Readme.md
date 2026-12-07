@@ -77,57 +77,51 @@ The application follows a structured Model–View–Controller (MVC) architectur
 
 ```mermaid
 flowchart TB
-    User(["User<br/>Mouse input & UI button clicks"])
-
     subgraph View["View Layer (View/)"]
-        direction TB
-        Window["Window (QWidget)<br/>Captures mouse events, triggers repaints,<br/>and toggles the active geometry renderer"]
-        Drawer["Drawer<br/>Orchestrates rendering of polygons, vertices,<br/>hovered-edge highlights, and constraint labels"]
-        Renderer["IGeometryRenderer<br/>QtGeometryRenderer / CustomGeometryRenderer<br/>Draws straight edges, cubic Bezier curves, and arcs"]
+        Window["Window (QWidget)"]
+        Drawer["Drawer"]
+        Renderer["IGeometryRenderer"]
     end
 
     subgraph Controller["Controller Layer (Controller/)"]
-        direction TB
-        InputHandler["InputHandler<br/>State-machine context delegating mouse events<br/>to the active state and exposing hoveredEdge"]
-        States["InputHandlerStates (AbstractInputHandlerState)<br/>Default: double-click split, menus, mode entry<br/>DraggingVertex / DraggingPolygon: live geometry moves<br/>SelectingParallelEdge / DeletingParallelEdge: edge picking"]
-        Helpers["HitTest & MenuProvider<br/>HitTest: finds vertices, control points, and edges<br/>MenuProvider: builds vertex/edge context menus"]
+        InputHandler["InputHandler"]
+        States["InputHandlerStates"]
+        HitTest["HitTest"]
+        MenuProvider["MenuProvider"]
     end
 
     subgraph Model["Model Layer (Models/)"]
-        direction TB
-        Scene["Scene<br/>Root model owning polygons and constraints;<br/>adds/deletes vertices & constraints and triggers solving"]
-        Geometry["Geometry Hierarchy<br/>Polygon → Edge → Vertex<br/>Hybrid edges: Line, BezierCurve, or ArcCurve"]
-        ConstraintMgr["ConstraintManager & ContinuityConstraintManager<br/>Maps constraints per vertex and preserves/cleans up<br/>continuity on topology or edge-type changes"]
-        Constraints["AbstractConstraint Hierarchy<br/>LengthConstraint, ParallelismConstraint,<br/>ContinuityConstraint (G1 / C1)"]
+        Scene["Scene"]
+        Geometry["Geometry Hierarchy<br/>Polygon → Edge → Vertex"]
+        ConstraintMgr["ConstraintManager & ContinuityConstraintManager"]
+        Constraints["AbstractConstraint Hierarchy"]
     end
 
-    %% User -> View
-    User -->|"Mouse events &<br/>renderer toggle"| Window
+%% View internal
+    Window -->|"Render(QPainter)"| Drawer
+    Drawer --> Renderer
 
-    %% View internal
-    Window -->|"Render(QPainter), SetHoveredEdge(),<br/>setRenderer()"| Drawer
-    Drawer -->|"Delegates line, Bezier,<br/>and arc drawing"| Renderer
+%% View <-> Controller
+    Window --> InputHandler
+    InputHandler -->|"requireRedraw"| Window
 
-    %% View <-> Controller
-    Window -->|"Forwards clicks, moves,<br/>releases, double-clicks"| InputHandler
-    InputHandler -->|"Returns requireRedraw (bool)<br/>& getHoveredEdge()"| Window
+%% Controller internal
+    InputHandler -->|"ChangeState()"| States
+    States --> HitTest
+    States --> MenuProvider
 
-    %% Controller internal
-    InputHandler -->|"Delegates events &<br/>transitions via ChangeState()"| States
-    States -->|"Queries hit targets &<br/>executes context menus"| Helpers
+%% Controller -> Model
+    HitTest -.->|"hit testing"| Scene
+    States --> Scene
 
-    %% Controller -> Model
-    Helpers -.->|"Reads geometry for hit testing"| Scene
-    States -->|"Mutates vertices/polygons/edges,<br/>adds/removes constraints,<br/>requests constraint solving"| Scene
+%% Model internal
+    Scene --> Geometry
+    Scene --> ConstraintMgr
+    ConstraintMgr --> Constraints
+    Constraints -.-> Geometry
 
-    %% Model internal
-    Scene -->|"Owns & updates topology"| Geometry
-    Scene -->|"Registers, queries &<br/>removes constraints"| ConstraintMgr
-    ConstraintMgr -->|"Manages polymorphic<br/>constraint instances"| Constraints
-    Constraints -.->|"References & adjusts<br/>constrained elements"| Geometry
-
-    %% View -> Model
-    Drawer -.->|"Reads polygons, curves,<br/>and active constraints"| Scene
+%% View -> Model
+    Drawer -.->|"Reads polygons"| Scene
 ```
 
 * **View (`Window`, `Drawer`, `IGeometryRenderer`):** Responsible strictly for user presentation and input capture. `Window` forwards mouse events to `InputHandler`, repaints the widget whenever the controller reports a change, and allows switching between `QtGeometryRenderer` and `CustomGeometryRenderer` at runtime. `Drawer` reads the current state directly from `Scene` (along with the hovered edge from `InputHandler`) and delegates rasterization to the active renderer.
