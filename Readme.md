@@ -20,11 +20,12 @@ The application is an advanced 2D CAD-style vector graphics engine operating on 
 
 ---
 
-### Method 0: Pre-built Release (Windows / Wine)
-Download the last release directory, unzip and run the CAD_2D_Engine.exe (`wine .../CAD_2D_Engine.exe` on Linux)
+### Method 0: Pre-built Release (Windows)
+Download the last release directory, unzip and run the CAD_2D_Engine.exe
 
 ---
 
+> **Building from source:** The source code builds on **Windows** and **Linux**.
 ### Method 1: Building the project from the Command Line (CMake CLI)
 If you have the Qt package and a C++ compiler with CMake installed without Qt Creator:
 1. Open a terminal in the project root directory.
@@ -32,10 +33,16 @@ If you have the Qt package and a C++ compiler with CMake installed without Qt Cr
    ```bash
    cmake -B build -S . -DCMAKE_PREFIX_PATH="C:/Qt/6.x.x/mingw_64"
    ```
+
+   Replace `6.x.x` and the path with your local Qt installation (for example, `"$HOME/Qt/6.x.x/gcc_64"` on Linux with Qt Online Installer, or `"C:/Qt/6.x.x/msvc2022_64"` for MSVC on Windows).
+
+   
 3. Build the project:
    ```bash
    cmake --build build
    ```
+
+4. Run the generated executable in build/ 
 
 ---
 
@@ -44,6 +51,7 @@ If you have the Qt package and a C++ compiler with CMake installed without Qt Cr
 2. Launch Qt Creator.
 3. Select **File -> Open Project** and point to the **`CMakeLists.txt`** file located in the project root directory.
 4. In the project configuration window, select an available toolchain (*Kit*, e.g., *Desktop Qt 6.x / MSVC, MinGW, or GCC*) and click **Configure Project**.
+5. Click the **Run** button.
 
 ---
 
